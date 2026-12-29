@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: "Project Sentinel: Variance Bifurcations and Exact Gamma-Flip Count Recovery"
+  description: >-
+    In a signed sum of Gaussians on the real line, hold the background fixed
+    and vary only the total variance w of a centered term with coefficient
+    a exp(−w/8)/√w. On a bounded open interval, count distinct strict sign
+    changes. The first theorem characterizes the positive variances at which
+    an interior zero is stationary and bounds the number of distinct interior
+    or endpoint event variances by a polynomial in the number of background
+    terms. Each slice has finitely many flips, including a slice that vanishes
+    identically. The count is constant along closed segments avoiding events.
+    On a closed positive band with k events, at most 2k + 1 representatives
+    suffice to realize every attained count. The second theorem gives the sharp
+    upper bound of two interior event variances for one background Gaussian.
+  authors: ["David Tarkenton"]
+  responsible_maintainers: ["David Tarkenton"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CA]
+  msc2020: ["26A06", "03B35"]
+sources:
+  - title: "Project Sentinel: Variance Bifurcations and Exact Gamma-Flip Count Recovery"
+    authors: ["David Tarkenton"]
+    type: paper
+    relationship: formalizes
+    location: https://sharkquant.ai/research/project-sentinel/paper.pdf
+    note: >-
+      Companion preprint dated 28 December 2026, Theorems 1.1 and 1.2, page 2.
+      The Lean development and manuscript belong to the same project; the
+      proof predates the final exposition. Mathematical priority is unknown.
+    author_endorsement: participated
+  - title: "A Wronskian approach to the real τ-conjecture"
+    authors: ["Pascal Koiran", "Natacha Portier", "Sébastien Tavenas"]
+    type: paper
+    location: https://doi.org/10.1016/j.jsc.2014.09.036
+    relationship: background
+    note: >-
+      Theorem 9 motivates the prefix-Wronskian zero estimate. The development
+      supplies a self-contained argument for polynomial-weighted quadratic
+      exponentials, not a formalization of the full general theorem.
+  - title: "A generalized Budan–Fourier approach to generalized Gaussian and exponential mixtures"
+    authors: ["S. Bonaccorsi", "B. Hanzon", "G. Lombardi"]
+    type: paper
+    location: https://doi.org/10.3934/math.20241290
+    relationship: background
+    note: "Section 4.1: Gaussian Wronskian factorization and zero crossings for a fixed mixture."
+  - title: "Wronskian determinants and the zeros of certain functions"
+    authors: ["M. Voorhoeve", "A. J. van der Poorten"]
+    type: paper
+    location: https://doi.org/10.1016/1385-7258(75)90050-5
+    relationship: background
+    note: "Prior bounds on real zeros of polynomial-exponential sums."
+related_formalizations:
+  - id: https://github.com/dtarkent2-sys/adaptive-dyadic-gamma-flips/tree/a90d2b2e373d1ac28c2e6fd8b2cce1b3e86f29f7
+    relationship: independent
+    note: >-
+      Related work on certifying sign changes for a fixed sum. This project
+      does not import that repository. It studies event variances and the
+      image of the count on a band, rather than numerical enclosures.
+status:
+  scope: >-
+    Both preprint theorems are proved for real coefficients and centers,
+    strictly positive background variances and varying variance, nonzero a,
+    and L < R. The first allows an empty background. The second is restricted
+    to one background term and concerns only interior events. No genericity,
+    fixed signs, or distinctness of parameters is required.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: "Hermes Agent and Proof Finder"
+      tool_setup: >-
+        AI agents assisted with the mathematical arguments, decomposition,
+        Lean proofs, compilation, manuscript writing, review and module port.
+        Lean and Comparator checked the formal statements and solutions.
+      prompting_notes: "Preserve the two fixed statements, give complete proofs and distinguish explanatory calculations from checked conclusions."
+  spend_usd: "not tracked"
+  notes: >-
+    David Tarkenton directed the project and is the responsible human author.
+    Substantial AI assistance was used. No claim is made of a line-by-line
+    human audit of the proofs or of independent peer review.
+fidelity:
+  divergences: >-
+    No known change in the two theorem statements. Section 3's stronger
+    normalized estimate (3.2), the Figure 1 cancellation calculation and
+    Table 1's stronger numerical margins are outside the two statements.
+    Recovery is existential and does not locate the events. No claim is made
+    about empirical prices, forecasting or trading performance. The module
+    port changes paths, source hashes and line numbers from the manuscript.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    Automated manuscript review compared the theorem statements and Lean
+    scope, followed by revision and re-review. This is not peer review.
+alignment:
+  namespace: Sentinel
+  statements:
+    - source: "Theorem 1.1 (i)–(v)"
+      lean: Sentinel.sentinelBifurcation
+      module: Main
+      status: proved
+      note: "Interior characterization, event and flip finiteness, polynomial event bound, constancy and finite representative set with exact count image."
+    - source: "Theorem 1.2"
+      lean: Sentinel.oneLegInteriorSharp
+      module: Main
+      status: proved
+      note: "Universal bound and an attaining example for one background term; endpoint events are not counted."
+acknowledgements: "Lean, Mathlib, Comparator, the authors of the cited treatments of zero bounds, and the AI tools disclosed above."
